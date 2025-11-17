@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: whatsapp-server
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        generateValue: true
+    disk:
+      name: whatsapp-data
+      mountPath: /app/.wwebjs_auth
+      sizeGB: 1
